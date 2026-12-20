@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="هيا نحسب عمرك" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/green_900" android:gravity="center" android:paddingBottom="12dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="اختر تاريخ ميلادك (ميلادي)" android:textSize="16sp" android:textColor="@color/text_primary"/>
+        <DatePicker android:id="@+id/datePicker" android:layout_width="match_parent" android:layout_height="wrap_content"  android:calendarViewShown="false" android:spinnersShown="true"/>
+        <EditText android:id="@+id/etPersonName" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:hint="الاسم (مطلوب للحفظ)" android:layout_marginTop="8dp"/>
+        <Button android:id="@+id/btnCalcAge" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="احسب العمر" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="8dp" android:contentDescription="احسب العمر"/>
+        <TextView android:id="@+id/tvAgeResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="18sp" android:textColor="@color/text_primary" android:background="@color/card" android:padding="14dp" android:text="النتيجة ستظهر هنا"/>
+        <TextView android:id="@+id/tvAgeWisdom" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textSize="15sp" android:textColor="@color/green_900" android:background="#FFF8E1" android:padding="14dp" android:lineSpacingExtra="4dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnSaveAge" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="حفظ العمر" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginEnd="6dp" android:contentDescription="حفظ العمر"/>
+            <Button android:id="@+id/btnShareAge" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="مشاركة/نسخ" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="مشاركة/نسخ"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الأعمار المحفوظة" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/green_900" android:layout_marginTop="18dp"/>
+        <ListView android:id="@+id/listSavedAges" android:layout_width="match_parent" android:layout_height="260dp" android:divider="@color/gold_light" android:dividerHeight="1dp"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الإعدادات" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/green_900" android:gravity="center" android:paddingBottom="12dp"/>
+
+        <Button android:id="@+id/btnSecLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="▼ إعدادات موقعي والتقويم وطرق الحساب" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp"/>
+        <LinearLayout android:id="@+id/secLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الموقع (لمواقيت الصلاة والقبلة)" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="8dp"/>
+            <Switch android:id="@+id/swAutoLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:checked="true" android:text="تحديث الموقع والإعدادات تلقائياً"/>
+            <Switch android:id="@+id/swTravelAuto" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:checked="true" android:text="تحديث تلقائي أثناء السفر"/>
+            <TextView android:id="@+id/tvAutoStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="التحديث التلقائي: -" android:textSize="13sp" android:textColor="@color/text_secondary" android:paddingTop="4dp"/>
+            <Button android:id="@+id/btnAutoUpdateNow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تحديث الموقع الآن" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp"/>
+            <Button android:id="@+id/btnResetAuto" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="إعادة الضبط التلقائي" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:layout_marginTop="6dp"/>
+            <RadioGroup android:id="@+id/rgLocationMode" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RadioButton android:id="@+id/rbManual" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="يدوي" android:minHeight="48dp"/>
+                <RadioButton android:id="@+id/rbGps" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GPS" android:minHeight="48dp"/>
+                <RadioButton android:id="@+id/rbInternet" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الإنترنت" android:minHeight="48dp"/>
+            </RadioGroup>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="المدينة" android:textSize="14sp" android:paddingTop="8dp"/>
+            <Spinner android:id="@+id/spCity" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <Button android:id="@+id/btnPickLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="بحث عن موقع" android:layout_marginTop="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/etLat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="خط العرض" android:inputType="numberDecimal|numberSigned" android:minHeight="48dp"/>
+                <EditText android:id="@+id/etLon" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="خط الطول" android:inputType="numberDecimal|numberSigned" android:minHeight="48dp" android:layout_marginStart="8dp"/>
+            </LinearLayout>
+            <Button android:id="@+id/btnDetectInternet" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تحديد الموقع عبر الإنترنت" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="8dp"/>
+            <Button android:id="@+id/btnDetectGps" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تحديد الموقع من GPS" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp"/>
+            <Button android:id="@+id/btnOpenMap" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تحديد الموقع من الخريطة" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:layout_marginTop="6dp"/>
+            <TextView android:id="@+id/tvLocationStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الموقع: -" android:textSize="14sp" android:textColor="@color/text_secondary" android:paddingTop="6dp"/>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="طريقة حساب مواقيت الصلاة" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="12dp"/>
+            <Spinner android:id="@+id/spCalcMethod" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="مذهب حساب صلاة العصر" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="6dp"/>
+            <Spinner android:id="@+id/spAsrMethod" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="توقيت الصلاة (ساعات)" android:textSize="14sp" android:paddingTop="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/etTimezoneOffset" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="مثال: 3" android:inputType="numberDecimal|numberSigned" android:minHeight="48dp"/>
+                <Switch android:id="@+id/swSummerTime" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:text="توقيت صيفي +1"/>
+            </LinearLayout>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="التاريخ الهجري" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="12dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="تصحيح فرق الهجرة (بالأيام)" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="6dp">
+                <Button android:id="@+id/btnHijriMinus" android:layout_width="56dp" android:layout_height="48dp" android:text="-" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="إنقاص يوم"/>
+                <TextView android:id="@+id/tvHijriOffset" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="0" android:gravity="center" android:textSize="20sp" android:textStyle="bold"/>
+                <Button android:id="@+id/btnHijriPlus" android:layout_width="56dp" android:layout_height="48dp" android:text="+" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="زيادة يوم"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvHijriPreview" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="15sp" android:textColor="@color/text_primary" android:paddingTop="4dp"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnSecAdhan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="▼ إعدادات الأصوات وطرق التنبيه" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp"/>
+        <LinearLayout android:id="@+id/secAdhan" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إعدادات الأصوات وطرق التنبيه" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/green_700"/>
+
+            <Switch android:id="@+id/swAdhanEnabled" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تفعيل صوت الأذان" android:checked="true"/>
+            <Spinner android:id="@+id/spMuezzin" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <Button android:id="@+id/btnPickMuezzinSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="اختيار صوت الأذان" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="4dp"/>
+            <Switch android:id="@+id/swRandomMuezzin" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="مؤذن عشوائي" android:checked="false"/>
+
+            <Switch android:id="@+id/swIqamaEnabled" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تفعيل تنبيه الإقامة" android:checked="false"/>
+            <EditText android:id="@+id/etIqamaMinutes" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="مدة الانتظار للإقامة (دقائق)" android:minHeight="48dp"/>
+            <Button android:id="@+id/btnPickIqamaSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت الإقامة" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="4dp"/>
+
+            <Switch android:id="@+id/swAfterAdhanDua" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="دعاء بعد الأذان" android:checked="false"/>
+            <Spinner android:id="@+id/spAfterAdhanDua" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <Button android:id="@+id/btnPickAfterAdhanSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت دعاء بعد الأذان" android:layout_marginTop="4dp" android:backgroundTint="@color/green_700" android:textColor="@color/white"/>
+
+            <Switch android:id="@+id/swSunriseEnabled" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تنبيه الشروق" android:checked="false"/>
+            <Button android:id="@+id/btnPickSunriseSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت الشروق" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="4dp"/>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="كل صلاة" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="10dp"/>
+            <Switch android:id="@+id/swPrayerFajr" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="أذان الفجر" android:checked="true"/>
+            <EditText android:id="@+id/etOffsetFajr" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="تعديل الفجر (دقائق)" android:inputType="numberSigned" android:minHeight="44dp"/>
+            <Switch android:id="@+id/swFajrSecond" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="الأذان الثاني للفجر" android:checked="true"/>
+            <EditText android:id="@+id/etFajrSecondOffset" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="الفاصل بين أذاني الفجر (دقائق، 30)" android:inputType="number" android:minHeight="44dp"/>
+            <Switch android:id="@+id/swPrayerDhuhr" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="أذان الظهر" android:checked="true"/>
+            <EditText android:id="@+id/etOffsetDhuhr" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="تعديل الظهر (دقائق)" android:inputType="numberSigned" android:minHeight="44dp"/>
+            <Switch android:id="@+id/swPrayerAsr" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="أذان العصر" android:checked="true"/>
+            <EditText android:id="@+id/etOffsetAsr" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="تعديل العصر (دقائق)" android:inputType="numberSigned" android:minHeight="44dp"/>
+            <Switch android:id="@+id/swPrayerMaghrib" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="أذان المغرب" android:checked="true"/>
+            <EditText android:id="@+id/etOffsetMaghrib" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="تعديل المغرب (دقائق)" android:inputType="numberSigned" android:minHeight="44dp"/>
+            <Switch android:id="@+id/swPrayerIsha" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="أذان العشاء" android:checked="true"/>
+            <EditText android:id="@+id/etOffsetIsha" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="تعديل العشاء (دقائق)" android:inputType="numberSigned" android:minHeight="44dp"/>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="التنبيه قبل الصلاة" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="10dp"/>
+            <Switch android:id="@+id/swPreAlert" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="تنبيه قبل الصلاة" android:checked="true"/>
+            <EditText android:id="@+id/etPreAlertMinutes" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="قبل الصلاة (دقائق)" android:inputType="number" android:minHeight="44dp"/>
+            <Spinner android:id="@+id/spPreAlertSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <Button android:id="@+id/btnPickPreAlertSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت اقتراب الصلاة" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="4dp"/>
+            <Button android:id="@+id/btnPickPreFajr" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت قبل الفجر" android:layout_marginTop="4dp"/>
+            <Button android:id="@+id/btnPickPreDhuhr" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت قبل الظهر" android:layout_marginTop="4dp"/>
+            <Button android:id="@+id/btnPickPreAsr" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت قبل العصر" android:layout_marginTop="4dp"/>
+            <Button android:id="@+id/btnPickPreMaghrib" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت قبل المغرب" android:layout_marginTop="4dp"/>
+            <Button android:id="@+id/btnPickPreIsha" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="صوت قبل العشاء" android:layout_marginTop="4dp"/>
+
+            <Switch android:id="@+id/swFridayFirstAdhan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="الأذان الأول للجمعة" android:checked="false"/>
+            <EditText android:id="@+id/etFridayFirstAdhanMinutes" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="قبل أذان الظهر (دقائق)" android:inputType="number" android:minHeight="44dp"/>
+
+            <Button android:id="@+id/btnStopAdhan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="إيقاف الصوت" android:backgroundTint="@color/danger" android:textColor="@color/white" android:layout_marginTop="8dp"/>
+            <EditText android:id="@+id/etVolume" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="مستوى الصوت (0-100)" android:minHeight="48dp"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnSecAzkar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="▼ إعدادات الأذكار" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp"/>
+        <LinearLayout android:id="@+id/secAzkar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إعدادات الأذكار" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/green_700"/>
+            <Switch android:id="@+id/swDhikrNotifications" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="إشعارات الأذكار" android:checked="true"/>
+            <Switch android:id="@+id/swCharityNotifications" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="إشعارات الصدقة وزكاة الفطر" android:checked="true"/>
+            <Switch android:id="@+id/swFridayNotifications" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="إشعارات يوم الجمعة" android:checked="true"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnSecTakbeer" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="▼ إعدادات العيدين والتكبيرات" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp"/>
+        <LinearLayout android:id="@+id/secTakbeer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إعدادات العيدين والتكبيرات" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/green_700"/>
+            <Switch android:id="@+id/swEidTakbeer" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تكبيرات العيد (تلقائي عند دخول الموسم)" android:checked="true"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="تكبير العيد يبدأ من أول ليلة شوال حتى الساعة 8 صباحاً أول يوم شوال." android:textSize="12sp" android:textColor="@color/text_secondary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الفاصل بين التكبيرات (دقائق)" android:textSize="14sp" android:paddingTop="6dp"/>
+            <EditText android:id="@+id/etEidInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="مثال: 10" android:minHeight="48dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="تكبيرات عشر ذي الحجة" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="10dp"/>
+            <Switch android:id="@+id/swDhHijjahTakbeer" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تفعيل تكبيرات عشر ذي الحجة (تلقائي)" android:checked="true"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="مطلق: من 1 إلى 9 ذي الحجة. مقيد: من فجر يوم عرفة/النحر حسب الضبط حتى نهاية أيام التشريق." android:textSize="12sp" android:textColor="@color/text_secondary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الفاصل بين التكبيرات المطلقة (دقائق)" android:textSize="14sp"/>
+            <EditText android:id="@+id/etDhInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="مثال: 30" android:minHeight="48dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الفاصل بين التكبيرات المقيدة (دقائق)" android:textSize="14sp"/>
+            <EditText android:id="@+id/etDhRestrictedInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="مثال: 15" android:minHeight="48dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="صوت التكبيرات" android:textSize="14sp" android:paddingTop="6dp"/>
+            <Spinner android:id="@+id/spTakbeerSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <EditText android:id="@+id/etTakbeerUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="" android:visibility="gone" android:minHeight="0dp"/>
+            <Button android:id="@+id/btnPickTakbeerSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="الأصوات" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="4dp" android:contentDescription="الأصوات"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnOpenRamadan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="إعدادات رمضان" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp" android:contentDescription="إعدادات رمضان"/>
+
+        <Button android:id="@+id/btnSecFasting" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="▼ إعدادات النوافل وصيام التطوع" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp"/>
+        <LinearLayout android:id="@+id/secFasting" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إعدادات النوافل وصيام التطوع" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/green_700"/>
+            <Switch android:id="@+id/swFastMonThu" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تذكير صيام الإثنين والخميس" android:checked="true"/>
+            <Switch android:id="@+id/swFastWhiteDays" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تذكير صيام الأيام البيض (13-14-15)" android:checked="true"/>
+            <Switch android:id="@+id/swFastShawwal" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تذكير صيام ست من شوال" android:checked="true"/>
+            <Switch android:id="@+id/swFastArafah" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تذكير صيام يوم عرفة (لغير الحاج)" android:checked="true"/>
+            <Switch android:id="@+id/swFastAshura" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تذكير صيام عاشوراء وتاسوعاء" android:checked="true"/>
+            <Switch android:id="@+id/swFastDhHijjah" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تذكير صيام تسع ذي الحجة" android:checked="true"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnOpenQuranSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="إعدادات المصاحف المقروءة والمسموعة" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:layout_marginTop="6dp" android:contentDescription="إعدادات المصاحف المقروءة والمسموعة"/>
+
+        <Button android:id="@+id/btnSecGeneral" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="▼ الإعدادات العامة" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp"/>
+        <LinearLayout android:id="@+id/secGeneral" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الإعدادات العامة" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/green_700"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="صوت ضغط الأزرار" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="8dp"/>
+            <Switch android:id="@+id/swUiClickSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="تفعيل صوت ضغط الأزرار" android:checked="true"/>
+            <Spinner android:id="@+id/spUiClickMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="طرق إيقاف الصوت" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/green_700" android:paddingTop="8dp"/>
+            <Switch android:id="@+id/swStopFlip" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="إيقاف بقلب الهاتف" android:checked="true"/>
+            <Switch android:id="@+id/swStopVolume" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="إيقاف بأزرار الصوت" android:checked="true"/>
+            <Switch android:id="@+id/swStopButtons" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="إيقاف بزر/إشعار الإيقاف" android:checked="true"/>
+            <Switch android:id="@+id/swStopBiometric" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="إيقاف بمستشعر البصمة (إن توفر)" android:checked="true"/>
+            <Switch android:id="@+id/swMiniStatusNotification" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="إظهار لوحة سراج المسلم في الإشعارات وشاشة القفل" android:checked="true"/>
+            <Button android:id="@+id/btnBatteryOptimization" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="استثناء التطبيق من تحسين البطارية" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:layout_marginTop="6dp" android:contentDescription="استثناء التطبيق من تحسين البطارية"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnBackup" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="12dp" android:text="النسخ الاحتياطي والاستعادة" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="النسخ الاحتياطي والاستعادة"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="إعدادات المصاحف المقروءة والمسموعة"
+            android:textColor="@color/green_900"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:focusable="true"
+            android:importantForAccessibility="yes" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="اختر قارئ المصحف المكتوب ليُستخدم عند الاستماع إلى الصفحة أو الآية التي تقرؤها. اختر أيضاً القارئ المختار للمصحف المسموع ورسم المصحف المكتوب."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:focusable="true"
+            android:importantForAccessibility="yes" />
+
+        <Button
+            android:id="@+id/btnQuranWrittenReciter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="اختيار قارئ المصحف المكتوب" />
+
+        <Button
+            android:id="@+id/btnQuranAudioReciter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/gold"
+            android:textColor="@color/green_900"
+            android:contentDescription="اختيار القارئ المختار للمصحف المسموع" />
+
+        <Button
+            android:id="@+id/btnQuranTextEdition"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="اختيار رسم المصحف المكتوب" />
+
+        <TextView
+            android:id="@+id/tvQuranSettingsStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="تم الحفظ تلقائياً"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:focusable="true"
+            android:importantForAccessibility="yes" />
+
+        <Button
+            android:id="@+id/btnQuranSettingsClose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="تم"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_900"
+            android:textColor="@color/white"
+            android:contentDescription="إغلاق إعدادات المصاحف" />
+    </LinearLayout>
+</ScrollView>

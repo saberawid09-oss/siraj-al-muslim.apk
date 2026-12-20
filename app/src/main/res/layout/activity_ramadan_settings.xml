@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إعدادات رمضان" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/green_900" android:gravity="center" android:paddingBottom="8dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="تُفعّل هذه الإعدادات تلقائياً عند دخول رمضان كل عام (ويمكنك إيقاف أي خيار)." android:textSize="14sp" android:textColor="@color/text_secondary" android:paddingBottom="12dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="اختر صوت الإفطار وصوت السحور من القائمة." android:textSize="14sp" android:textColor="@color/text_primary" android:paddingBottom="8dp"/>
+        <Switch android:id="@+id/swAthan" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تنبيه الأذان في رمضان" android:textSize="17sp"/>
+        <Switch android:id="@+id/swSuhoor" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تنبيه السحور (المسحراتي)" android:textSize="17sp"/>
+        <Switch android:id="@+id/swIftar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تنبيه الإفطار (مدفع الإفطار)" android:textSize="17sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="صوت مدفع/تنبيه الإفطار" android:textStyle="bold" android:layout_marginTop="10dp" android:textColor="@color/green_700"/>
+        <TextView android:id="@+id/tvIftarSoundName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="المختار: مدفع رمضان"/>
+        <Button android:id="@+id/btnPickIftarSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="الأصوات" android:backgroundTint="@color/green_700" android:textColor="@color/white"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="صوت السحور/المسحراتي" android:textStyle="bold" android:layout_marginTop="10dp" android:textColor="@color/green_700"/>
+        <TextView android:id="@+id/tvSuhoorSoundName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="المختار: المسحراتي"/>
+        <Button android:id="@+id/btnPickSuhoorSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="الأصوات" android:backgroundTint="@color/green_700" android:textColor="@color/white"/>
+        <Switch android:id="@+id/swQuran" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تذكير ورد القرآن اليومي" android:textSize="17sp"/>
+        <Switch android:id="@+id/swRandomQuran" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تشغيل سورة عشوائية" android:textSize="17sp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/btnPlayRandomQuran" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:text="تشغيل" android:backgroundTint="@color/green_700" android:textColor="@color/white"/>
+            <Button android:id="@+id/btnStopRandomQuran" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:text="إيقاف" android:backgroundTint="@color/gold" android:textColor="@color/green_900"/>
+        </LinearLayout>
+        <Switch android:id="@+id/swTaraweeh" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تذكير صلاة التراويح" android:textSize="17sp"/>
+        <Switch android:id="@+id/swLastTen" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تنبيهات العشر الأواخر وقيام الليل" android:textSize="17sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="يتم حفظ الإعدادات تلقائياً." android:textSize="13sp" android:textColor="@color/text_secondary"/>
+        <TextView android:id="@+id/tvRamadanStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/text_secondary"/>
+    </LinearLayout>
+</ScrollView>

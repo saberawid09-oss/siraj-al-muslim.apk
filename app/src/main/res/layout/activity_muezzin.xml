@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp" android:background="@color/bg">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="أصوات المؤذنين" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/green_900" android:gravity="center"/>
+    <TextView android:id="@+id/tvCurrentMuezzin" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="المؤذن المختار: أذان الحرم المكي" android:textSize="15sp" android:textColor="@color/text_secondary" android:padding="8dp"/>
+    <Button android:id="@+id/btnOpenSoundCatalog" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="مكتبة الأصوات المصنفة (مئات المؤذنين)" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="مكتبة الأصوات المصنفة (مئات المؤذنين)"/>
+    <ListView android:id="@+id/listMuezzins" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="الأذانات المتاحة محلياً تعمل بدون إنترنت.
+اختر مؤذناً جاهزاً من القائمة واضغط تنزيل أو تعيين. لا حاجة لأي رابط يدوي." android:textSize="12sp" android:textColor="@color/text_secondary" android:paddingTop="8dp"/>
+</LinearLayout>

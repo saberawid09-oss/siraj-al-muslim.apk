@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@color/bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+
+        <LinearLayout android:id="@+id/homeWaqf" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@color/gold_light" android:orientation="vertical" android:padding="12dp"
+            android:contentDescription="صدقة جارية">
+            <TextView android:id="@+id/tvWaqfTop" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/waqf" android:textColor="@color/green_900" android:textSize="15sp"
+                android:textStyle="bold" android:gravity="center" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/homeHeader" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:background="@color/green_900" android:orientation="vertical"
+            android:padding="14dp" android:contentDescription="معلومات اليوم">
+            <TextView android:id="@+id/tvHijriDate" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/gold_light" android:textSize="20sp" android:textStyle="bold" android:gravity="center"
+                android:text="التاريخ الهجري" android:focusable="true" android:importantForAccessibility="yes"/>
+            <TextView android:id="@+id/tvGregDate" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/white" android:textSize="14sp" android:gravity="center" android:paddingTop="4dp"
+                android:text="التاريخ الميلادي" android:focusable="true" android:importantForAccessibility="yes"/>
+            <com.saber.muslimgift.QuietTextView android:id="@+id/tvCurrentTime" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/white" android:textSize="24sp" android:textStyle="bold" android:gravity="center"
+                android:paddingTop="6dp" android:text="الوقت الآن" android:focusable="true" android:importantForAccessibility="yes"/>
+            <com.saber.muslimgift.QuietTextView android:id="@+id/tvNextPrayer" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold" android:gravity="center"
+                android:paddingTop="8dp" android:text="الصلاة القادمة" android:focusable="true" android:importantForAccessibility="yes"/>
+            <com.saber.muslimgift.QuietTextView android:id="@+id/tvRemaining" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/gold_light" android:textSize="24sp" android:textStyle="bold" android:gravity="center"
+                android:paddingTop="6dp" android:text="المتبقي: --:--:--" android:focusable="true" android:importantForAccessibility="yes"/>
+            <TextView android:id="@+id/tvSeasonCountdown" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/gold_light" android:textSize="15sp" android:gravity="center" android:paddingTop="8dp"
+                android:lineSpacingExtra="3dp" android:focusable="true" android:importantForAccessibility="yes"
+                android:text="المواسم الدينية"/>
+            <com.saber.muslimgift.QuietTextView android:id="@+id/tvLocation" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/white" android:textSize="14sp" android:gravity="center" android:paddingTop="8dp"
+                android:text="الموقع: جارٍ التحديد..." android:focusable="true" android:importantForAccessibility="yes"/>
+            <TextView android:id="@+id/tvVersionInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/gold_light" android:textSize="13sp" android:gravity="center" android:paddingTop="6dp"
+                android:text="الإصدار" android:focusable="true" android:importantForAccessibility="yes"
+                android:contentDescription="معلومات إصدار التطبيق"/>
+            <TextView android:id="@+id/tvCredit" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/white" android:textSize="12sp" android:gravity="center" android:paddingTop="4dp"
+                android:text="@string/app_credit" android:focusable="true" android:importantForAccessibility="yes"
+                android:contentDescription="@string/app_credit"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnHomeMain" android:layout_width="match_parent" android:layout_height="48dp"
+            android:minHeight="48dp" android:layout_marginTop="10dp" android:text="الرئيسية" android:textAllCaps="false"
+            android:backgroundTint="@color/gold" android:textColor="@color/green_900"
+            android:visibility="gone" android:contentDescription="العودة للشاشة الرئيسية"/>
+        <HorizontalScrollView android:id="@+id/tabsScroll" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:fillViewport="true"
+>
+            <LinearLayout android:id="@+id/tabsRow" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/tabWorship" android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:minHeight="48dp" android:text="العبادات" android:textAllCaps="false"
+                    android:backgroundTint="@color/green_700" android:textColor="@color/white"
+        />
+                <Button android:id="@+id/tabDhikr" android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:minHeight="48dp" android:text="الأذكار" android:textAllCaps="false"
+                    android:backgroundTint="@color/green_700" android:textColor="@color/white"
+        />
+                <Button android:id="@+id/tabLibrary" android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:minHeight="48dp" android:text="المكتبة" android:textAllCaps="false"
+                    android:backgroundTint="@color/green_700" android:textColor="@color/white"
+        />
+                <Button android:id="@+id/tabTools" android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:minHeight="48dp" android:text="أدوات" android:textAllCaps="false"
+                    android:backgroundTint="@color/green_700" android:textColor="@color/white"
+        />
+                <Button android:id="@+id/tabSettings" android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:minHeight="48dp" android:text="إعدادات" android:textAllCaps="false"
+                    android:backgroundTint="@color/green_700" android:textColor="@color/white"
+        />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+
+        <GridLayout android:id="@+id/gridWorship" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="2" android:useDefaultMargins="true" android:layout_marginTop="8dp"
+            android:visibility="gone">
+            <Button android:id="@+id/btnPrayers" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/prayer_times" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/prayer_times"/>
+            <Button android:id="@+id/btnQibla" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/qibla" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/qibla"/>
+            <Button android:id="@+id/btnSeasons" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/seasons" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/seasons"/>
+            <Button android:id="@+id/btnZakat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/zakat" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/zakat"/>
+            <Button android:id="@+id/btnNawafil" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/nawafil" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/nawafil"/>
+            <Button android:id="@+id/btnWorshipGuide" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="فقه العبادات" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="فقه العبادات"/>
+            <Button android:id="@+id/btnHajj" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="دليل الحاج والمعتمر" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="دليل الحاج والمعتمر، موضوعات مفصلة قابلة للقراءة بحارث الشاشة"/>
+        </GridLayout>
+
+        <GridLayout android:id="@+id/gridDhikr" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="2" android:useDefaultMargins="true" android:layout_marginTop="8dp"
+            android:visibility="gone">
+            <Button android:id="@+id/btnAzkar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/azkar" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/azkar"/>
+            <Button android:id="@+id/btnSalawat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="الصلاة على النبي ﷺ" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="الصلاة على النبي صلى الله عليه وسلم، نص وصوت mp3 مع إمكانية الإيقاف"/>
+            <Button android:id="@+id/btnTasbih" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/tasbih" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/tasbih"/>
+            <Button android:id="@+id/btnNames" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/names99" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/names99"/>
+        </GridLayout>
+
+        <GridLayout android:id="@+id/gridLibrary" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="2" android:useDefaultMargins="true" android:layout_marginTop="8dp"
+            android:visibility="gone">
+            <Button android:id="@+id/btnLibrary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/library" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/library"/>
+            <Button android:id="@+id/btnQuran" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="المصحف المكتوب والمسموع" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="المصحف المكتوب والمسموع بالروايات وأئمة التلاوة"/>
+            <Button android:id="@+id/btnDownloads" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/downloads" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/downloads"/>
+            <Button android:id="@+id/btnSoundLibrary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="مكتبة الأصوات" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="مكتبة الأصوات"/>
+            <Button android:id="@+id/btnMuezzins" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/muezzins" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="@string/muezzins"/>
+        </GridLayout>
+
+        <GridLayout android:id="@+id/gridTools" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="2" android:useDefaultMargins="true" android:layout_marginTop="8dp"
+            android:visibility="gone">
+            <Button android:id="@+id/btnAge" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/age_calculator" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/age_calculator"/>
+            <Button android:id="@+id/btnCongrats" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="@string/congrats" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="@string/congrats"/>
+            <Button android:id="@+id/btnOverlay" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="إظهار فوق التطبيقات" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="إظهار التطبيق فوق التطبيقات الأخرى، اضغط لتفعيل أو إيقاف النافذة العائمة"/>
+            <Button android:id="@+id/btnPinWidget" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="أضف اللوحة للرئيسية" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="إضافة اللوحة إلى الشاشة الرئيسية"/>
+            <Button android:id="@+id/btnMiniNotification" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="تفعيل لوحة الإشعارات" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="تفعيل الإشعار الدوري الذي يعرض التاريخ والوقت والمتبقي على الصلاة والمواسم والموقع"/>
+        </GridLayout>
+
+        <GridLayout android:id="@+id/gridSettings" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="2" android:useDefaultMargins="true" android:layout_marginTop="8dp"
+            android:visibility="gone">
+            <Button android:id="@+id/btnSettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="الإعدادات" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="الإعدادات"/>
+            <Button android:id="@+id/btnAbout" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="حول التطبيق ودليل الاستخدام" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="حول التطبيق ودليل الاستخدام"/>
+            <Button android:id="@+id/btnCopyApk" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="نسخ التطبيق APK" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="نسخ ملف التطبيق APK"/>
+            <Button android:id="@+id/btnShareApk" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="مشاركة التطبيق APK" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="مشاركة ملف التطبيق APK"/>
+        </GridLayout>
+
+    </LinearLayout>
+</ScrollView>

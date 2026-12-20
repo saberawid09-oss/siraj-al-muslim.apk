@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.saber.muslimgift"
+    android:versionCode="39"
+    android:versionName="1.39"
+    android:installLocation="auto">
+
+    <uses-sdk android:minSdkVersion="14" android:targetSdkVersion="34" />
+
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <application
+        android:name=".MuslimGiftApp"
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MuslimGift"
+        android:usesCleartextTraffic="true">
+        <provider
+            android:name="com.saber.muslimgift.AppFileProvider"
+            android:authorities="com.saber.muslimgift.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".PrayerTimesActivity" android:exported="false" android:label="@string/prayer_times" />
+        <activity android:name=".QiblaActivity" android:exported="false" android:label="@string/qibla" />
+        <activity android:name=".SeasonsActivity" android:exported="false" android:label="@string/seasons" />
+        <activity android:name=".ZakatActivity" android:exported="false" android:label="@string/zakat" />
+        <activity android:name=".RamadanSettingsActivity" android:exported="false" android:label="@string/ramadan_settings" />
+        <activity android:name=".NawafilActivity" android:exported="false" android:label="@string/nawafil" />
+        <activity android:name=".WorshipGuideActivity" android:exported="false" android:label="فقه العبادات" />
+        <activity android:name=".LibraryActivity" android:exported="false" android:label="@string/library" />
+        <activity android:name=".QuranActivity" android:exported="false" android:label="المصحف المكتوب والمسموع" />
+        <activity android:name=".QuranSettingsActivity" android:exported="false" android:label="إعدادات المصاحف المقروءة والمسموعة" />
+        <activity android:name=".DownloadsActivity" android:exported="false" android:label="@string/downloads" />
+        <activity android:name=".AgeCalculatorActivity" android:exported="false" android:label="@string/age_calculator" />
+        <activity android:name=".CongratsActivity" android:exported="false" android:label="@string/congrats" />
+        <activity android:name=".TasbihActivity" android:exported="false" android:label="@string/tasbih" />
+        <activity android:name=".AzkarActivity" android:exported="false" android:label="@string/azkar" />
+        <activity android:name=".SalawatActivity" android:exported="false" android:label="الصلاة على النبي ﷺ" />
+        <activity android:name=".HajjGuideActivity" android:exported="false" android:label="دليل الحاج والمعتمر" />
+        <activity android:name=".NamesActivity" android:exported="false" android:label="@string/names99" />
+        <activity android:name=".AboutActivity" android:exported="false" android:label="@string/about" />
+        <activity android:name=".MuezzinActivity" android:exported="false" android:label="@string/muezzins" />
+        <activity android:name=".SoundLibraryActivity" android:exported="false" android:label="مكتبة الأصوات" />
+        <activity android:name=".SettingsActivity" android:exported="false" android:label="الإعدادات" />
+        <activity android:name=".BackupActivity" android:exported="false" android:label="النسخ الاحتياطي" />
+        <activity android:name=".QuranInfoActivity" android:exported="false" android:label="معلومات المصحف" />
+        <activity android:name=".WebViewActivity" android:exported="false" android:label="عرض المحتوى" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".MapPickerActivity" android:exported="false" android:label="تحديد الموقع من الخريطة" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".AdhanAlertActivity" android:exported="false" android:showWhenLocked="true" android:turnScreenOn="true" android:excludeFromRecents="true" android:launchMode="singleTop" android:theme="@style/Theme.MuslimGift" android:label="تنبيه" />
+
+        <receiver android:name=".PrayerAlarmReceiver" android:exported="false" />
+        <receiver android:name=".DhikrNotifier" android:exported="false" />
+        <receiver android:name=".CharityNotifier" android:exported="false" />
+        <receiver android:name=".TakbeerReceiver" android:exported="false" />
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".AutoLocationReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.saber.muslimgift.AUTO_LOCATION_CHECK" />
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".UpdateDownloadReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.app.DownloadManager.ACTION_DOWNLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".MiniWidgetProvider" android:exported="true" android:icon="@mipmap/ic_launcher" android:label="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_mini_status_info" />
+        </receiver>
+        <receiver android:name=".MiniStatusReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.saber.muslimgift.MINI_STATUS_REFRESH" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".AdhanService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <service android:name=".OverlayService" android:exported="false" />
+        <receiver android:name=".AdhanActionReceiver" android:exported="false" />
+    </application>
+
+</manifest>

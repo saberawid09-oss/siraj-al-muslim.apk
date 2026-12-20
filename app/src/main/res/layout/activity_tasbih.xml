@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp" android:background="@color/bg">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="المسبحة الإلكترونية" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/green_900" android:paddingBottom="16dp"/>
+    <TextView android:id="@+id/tvTasbihPhrase" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="سبحان الله" android:textSize="24sp" android:textColor="@color/green_700" android:gravity="center" android:padding="12dp"/>
+    <TextView android:id="@+id/tvCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textSize="64sp" android:textStyle="bold" android:textColor="@color/green_900" android:padding="16dp" android:contentDescription="عدد التسبيح"/>
+    <Button android:id="@+id/btnTap" android:layout_width="220dp" android:layout_height="220dp" android:text="سبّح" android:textSize="28sp" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="اضغط للتسبيح"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginTop="20dp">
+        <Button android:id="@+id/btnReset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تصفير" android:backgroundTint="@color/danger" android:textColor="@color/white" android:layout_marginEnd="8dp" android:contentDescription="تصفير"/>
+        <Button android:id="@+id/btnNextPhrase" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تغيير الذكر" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="تغيير الذكر"/>
+    </LinearLayout>
+</LinearLayout>

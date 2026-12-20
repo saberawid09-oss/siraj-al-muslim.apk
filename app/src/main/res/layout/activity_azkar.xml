@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg" android:padding="16dp">
+    <TextView android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="24sp" android:textStyle="bold" android:textColor="@color/green_900" android:gravity="center" android:paddingBottom="4dp"/>
+    <TextView android:id="@+id/tvSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="14sp" android:textColor="@color/text_secondary" android:gravity="center" android:paddingBottom="10dp"/>
+    <EditText android:id="@+id/etZikrSearch" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="ابحث في الأذكار..." android:minHeight="48dp" android:inputType="text"/>
+    <Switch android:id="@+id/swZikrNotifications" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="عرض الأذكار في إشعارات الهاتف" android:minHeight="48dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textColor="@color/text_primary"/>
+    <Button android:id="@+id/btnOpenSalawat" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="52dp" android:layout_marginTop="6dp" android:text="الصلاة على النبي ﷺ (نص وصوت mp3)"
+        android:textAllCaps="false" android:textColor="@color/white" android:backgroundTint="@color/green_700"/>
+    <Button android:id="@+id/btnAllAzkarGroups" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:layout_marginTop="6dp" android:text="كل أقسام الأذكار"
+        android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900"
+        android:contentDescription="عرض كل أقسام الأذكار"/>
+    <ListView android:id="@+id/listView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="8dp" android:divider="@color/gold_light" android:dividerHeight="1dp"/>
+</LinearLayout>

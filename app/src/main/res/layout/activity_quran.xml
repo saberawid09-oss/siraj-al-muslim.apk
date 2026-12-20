@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/quranRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="المصحف المكتوب والمسموع"
+        android:textColor="@color/green_900"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:focusable="true"
+        android:importantForAccessibility="yes"
+        android:contentDescription="المصحف المكتوب والمسموع" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="4dp"
+        android:text="اختر النوع ثم القارئ والفئة من القوائم المنبثقة. لا حاجة لإدخال أي رقم."
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        android:focusable="true"
+        android:importantForAccessibility="yes" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnQuranKind"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="نوع المصحف: مكتوب أو مسموع" />
+
+        <Button
+            android:id="@+id/btnQuranCategory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/gold"
+            android:textColor="@color/green_900"
+            android:contentDescription="فئة العرض: سور أو صفحات أو آيات" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnQuranReciter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_900"
+            android:textColor="@color/white"
+            android:contentDescription="اختيار القارئ في المصحف المسموع" />
+
+        <Button
+            android:id="@+id/btnQuranText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_900"
+            android:textColor="@color/white"
+            android:contentDescription="اختيار رسم المصحف المكتوب" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnQuranPick"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:minHeight="56dp"
+        android:textAllCaps="false"
+        android:backgroundTint="@color/green_700"
+        android:textColor="@color/white"
+        android:contentDescription="فتح قائمة السور أو الصفحات أو الآيات" />
+
+    <TextView
+        android:id="@+id/tvQuranStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="جاهز"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        android:focusable="true"
+        android:importantForAccessibility="yes" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnQuranPlayAll"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="تشغيل التلاوة الحالية" />
+
+        <Button
+            android:id="@+id/btnQuranStop"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="إيقاف"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/danger"
+            android:textColor="@color/white"
+            android:contentDescription="إيقاف التلاوة الحالية" />
+
+        <Button
+            android:id="@+id/btnQuranRepeat"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="تكرار: لا"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/gold"
+            android:textColor="@color/green_900"
+            android:contentDescription="تفعيل أو إيقاف تكرار التلاوة" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnQuranDownload"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_900"
+            android:textColor="@color/white"
+            android:contentDescription="تنزيل السورة أو الصفحة أو الآية للاستماع دون إنترنت" />
+
+        <Button
+            android:id="@+id/btnQuranBookmark"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="حفظ الموضع"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/gold"
+            android:textColor="@color/green_900"
+            android:contentDescription="حفظ موضع القراءة أو الاستماع" />
+
+        <Button
+            android:id="@+id/btnQuranRestore"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="استعادة الموضع"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="استعادة آخر موضع محفوظ" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnQuranSettings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="إعدادات المصاحف"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="إعدادات المصاحف المقروءة والمسموعة" />
+
+        <Button
+            android:id="@+id/btnQuranNight"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_900"
+            android:textColor="@color/white"
+            android:contentDescription="تفعيل أو إيقاف الوضع الليلي" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/rowQuranFonts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnQuranFontMinus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="تصغير الخط"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="تصغير حجم خط المصحف المكتوب" />
+
+        <Button
+            android:id="@+id/btnQuranFontPlus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="تكبير الخط"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="تكبير حجم خط المصحف المكتوب" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnQuranSurahInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:minHeight="48dp"
+        android:text="معلومات عن السورة"
+        android:textAllCaps="false"
+        android:backgroundTint="@color/gold"
+        android:textColor="@color/green_900"
+        android:contentDescription="عرض معلومات السورة الحالية" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnQuranPageActions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="خيارات الصفحة"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="نسخ الصفحة أو الاستماع إليها أو تنزيلها أو عرض معلوماتها" />
+
+        <Button
+            android:id="@+id/btnQuranAyahActions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="خيارات الآية"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"
+            android:contentDescription="نسخ الآية أو الاستماع إليها أو تنزيلها أو عرض معلوماتها" />
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/listQuranAyahs"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
+        android:divider="@color/gold_light"
+        android:dividerHeight="1dp"
+        android:contentDescription="آيات المصحف المختار" />
+
+</LinearLayout>

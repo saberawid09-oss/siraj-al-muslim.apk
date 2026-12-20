@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="صابر سكرين ليدر" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/green_900" android:gravity="center"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="قارئ شاشة تجريبي داخل سراج المسلم. فعّله من إعدادات إمكانية الوصول في Android." android:textSize="13sp" android:textColor="@color/text_secondary"/>
+        <Switch android:id="@+id/swSaberSrEnabled" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="16dp" android:text="تفعيل النطق"/>
+        <Switch android:id="@+id/swSaberSrWindow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="قراءة عناوين النوافذ"/>
+        <Switch android:id="@+id/swSaberSrHints" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="نطق نوع العنصر (زر/مفتاح)"/>
+        <Switch android:id="@+id/swSaberSrAutoFocus" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="قراءة العنصر المركّز تلقائياً"/>
+        <Switch android:id="@+id/swSaberSrScroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="الإعلان عن التمرير"/>
+        <Switch android:id="@+id/swSaberSrKeys" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:text="تنقل بمفاتيح الصوت/الوسائط (تجريبي)"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="سرعة الصوت" android:textStyle="bold" android:textColor="@color/text_primary"/>
+        <SeekBar android:id="@+id/sbSrRate" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="150"/>
+        <TextView android:id="@+id/tvSrRate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="100%" android:textColor="@color/text_secondary"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="حدة الصوت" android:textStyle="bold" android:textColor="@color/text_primary"/>
+        <SeekBar android:id="@+id/sbSrPitch" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="150"/>
+        <TextView android:id="@+id/tvSrPitch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="100%" android:textColor="@color/text_secondary"/>
+
+        <Button android:id="@+id/btnSrNavNext" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="8dp" android:text="العنصر التالي"/>
+        <Button android:id="@+id/btnSrReadAll" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="8dp" android:text="قراءة كل الشاشة"/>
+        <Button android:id="@+id/btnSrStop" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="8dp" android:text="إيقاف النطق"/>
+        <Button android:id="@+id/btnSrTest" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="12dp" android:text="اختبار الصوت"/>
+        <Button android:id="@+id/btnSrOpenA11y" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="8dp" android:text="فتح إعدادات إمكانية الوصول"/>
+        <TextView android:id="@+id/tvSaberSrInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="14sp" android:lineSpacingExtra="4dp" android:textColor="@color/text_primary"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="center_horizontal"
+    android:background="@color/bg">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="اتجاه القبلة"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/green_900"
+        android:paddingBottom="12dp" />
+
+    <TextView
+        android:id="@+id/tvQiblaDegree"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="زاوية القبلة: --"
+        android:textSize="20sp"
+        android:textColor="@color/text_primary"
+        android:paddingBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvHeading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="اتجاه الجهاز: --"
+        android:textSize="18sp"
+        android:textColor="@color/text_secondary"
+        android:paddingBottom="16dp" />
+
+    <FrameLayout
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:contentDescription="بوصلة القبلة">
+        <ImageView
+            android:id="@+id/imgCompass"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/compass_bg"
+            android:contentDescription="دائرة البوصلة" />
+        <ImageView
+            android:id="@+id/imgArrow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/qibla_arrow"
+            android:contentDescription="سهم اتجاه القبلة" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvQiblaHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="أدر الجهاز حتى يشير السهم إلى الأعلى باتجاه الكعبة."
+        android:textSize="16sp"
+        android:textColor="@color/text_primary"
+        android:gravity="center" />
+</LinearLayout>

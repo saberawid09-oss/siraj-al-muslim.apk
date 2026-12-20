@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp" android:background="@color/bg">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="مكتبة الأصوات" android:textSize="26sp" android:textStyle="bold"
+        android:textColor="@color/green_900" android:gravity="center" />
+
+    <Spinner android:id="@+id/spSoundCategory" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="10dp" />
+
+    <EditText android:id="@+id/etSoundSearch" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="بحث بالاسم" android:minHeight="48dp"
+        android:layout_marginTop="6dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="6dp">
+        <Button android:id="@+id/btnPickLocalSound" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="52dp"
+            android:text="ملف من الجهاز" android:textAllCaps="false" android:backgroundTint="@color/gold"
+            android:textColor="@color/green_900"  android:contentDescription="ملف من الجهاز"/>
+        <Button android:id="@+id/btnStopSoundLibrary" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="52dp"
+            android:text="إيقاف" android:textAllCaps="false" android:backgroundTint="@color/danger"
+            android:textColor="@color/white" android:layout_marginStart="8dp"  android:contentDescription="إيقاف"/>
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvSoundStatus" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="اختر صوتاً من القائمة" android:textSize="13sp"
+        android:textColor="@color/text_secondary" android:paddingTop="6dp" />
+
+    <ListView android:id="@+id/listSounds" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" />
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="الأصوات المحلية تعمل بدون إنترنت. الأصوات الأخرى يمكن تنزيلها وتشغيلها وتثبيتها وحذفها من القائمة."
+        android:textSize="12sp" android:textColor="@color/text_secondary" android:paddingTop="8dp" />
+</LinearLayout>

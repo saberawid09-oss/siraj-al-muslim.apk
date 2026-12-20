@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="الصلاة على النبي ﷺ" android:textSize="26sp" android:textStyle="bold"
+            android:textColor="@color/green_900" android:gravity="center" android:paddingBottom="12dp"
+            android:contentDescription="الصلاة على النبي صلى الله عليه وسلم، نص وصوت mp3"/>
+        <TextView android:id="@+id/tvSalawatText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:background="@color/card" android:padding="16dp"
+            android:textSize="18sp" android:lineSpacingExtra="8dp" android:textColor="@color/text_primary"/>
+        <Button android:id="@+id/btnSalawatPlay" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="56dp" android:layout_marginTop="16dp"
+            android:textColor="@color/white" android:backgroundTint="@color/green_700"
+            android:textAllCaps="false"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="يمكنك إيقاف التشغيل في أي وقت من الزر أعلاه أو من إشعار التطبيق. الصوت متاح محلياً ولا يستخدم نطقاً آلياً."
+            android:textSize="14sp" android:textColor="@color/text_secondary" android:paddingTop="12dp"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="النسخ الاحتياطي والاستعادة" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/green_900" android:gravity="center"/>
+        <TextView android:id="@+id/tvBackupStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textSize="15sp" android:textColor="@color/text_primary" android:text="يمكنك حفظ الإعدادات وحدها أو مع الملفات التي تم تحميلها، ثم الاستعادة من أي من النسختين."/>
+        <Button android:id="@+id/btnExportSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="16dp" android:text="نسخ الإعدادات فقط" android:backgroundTint="@color/green_700" android:textColor="@color/white"/>
+        <Button android:id="@+id/btnExportFiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="8dp" android:text="نسخ الإعدادات مع ما تم تحميله" android:backgroundTint="@color/gold" android:textColor="@color/green_900"/>
+        <Button android:id="@+id/btnImportSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="8dp" android:text="الاستعادة من إحدى النسختين" android:backgroundTint="@color/green_700" android:textColor="@color/white"/>
+    </LinearLayout>
+</ScrollView>

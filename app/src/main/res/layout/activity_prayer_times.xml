@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/prayer_times"
+            android:textColor="@color/green_900"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvCity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="يتم الحساب حسب موقعك الحالي"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvHijriDatePrayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="التاريخ الهجري: --"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:paddingBottom="2dp" />
+
+        <TextView
+            android:id="@+id/tvGregDatePrayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="التاريخ الميلادي: --"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:paddingBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/card"
+            android:padding="8dp">
+            <TextView android:id="@+id/tvFajr" style="@style/PrayerRow" android:text="الفجر: --:--" />
+            <TextView android:id="@+id/tvFajrSecond" style="@style/PrayerRow" android:text="الفجر الثاني: --:--" android:visibility="gone" />
+            <TextView android:id="@+id/tvSunrise" style="@style/PrayerRow" android:text="الشروق: --:--" />
+            <TextView android:id="@+id/tvDhuhr" style="@style/PrayerRow" android:text="الظهر: --:--" />
+            <TextView android:id="@+id/tvAsr" style="@style/PrayerRow" android:text="العصر: --:--" />
+            <TextView android:id="@+id/tvMaghrib" style="@style/PrayerRow" android:text="المغرب: --:--" />
+            <TextView android:id="@+id/tvIsha" style="@style/PrayerRow" android:text="العشاء: --:--" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnRefreshLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="تحديث الموقع والمواقيت"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"  android:contentDescription="تحديث الموقع والمواقيت"/>
+
+        <Button
+            android:id="@+id/btnOpenSettingsFromPrayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:text="إعدادات الموقع وطريقة الحساب"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"  android:contentDescription="إعدادات الموقع وطريقة الحساب"/>
+
+        <Button
+            android:id="@+id/btnChooseMuezzin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:text="اختيار صوت المؤذن"
+            android:backgroundTint="@color/gold"
+            android:textColor="@color/green_900"  android:contentDescription="اختيار صوت المؤذن"/>
+
+        <Button
+            android:id="@+id/btnStopAdhan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:text="إيقاف الأذان/الصوت"
+            android:backgroundTint="@color/green_700"
+            android:textColor="@color/white"  android:contentDescription="إيقاف الأذان/الصوت"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="يمكنك تغيير طريقة الحساب (أم القرى/مصر/رابطة العالم/كراتشي/ISNA) والموقع (يدوي/إنترنت/GPS) من الإعدادات."
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

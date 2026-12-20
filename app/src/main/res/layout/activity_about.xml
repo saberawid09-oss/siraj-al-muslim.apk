@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/green_900">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="حول التطبيق ودليل الاستخدام"
+            android:textColor="@color/gold"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="12dp"/>
+
+        <TextView
+            android:id="@+id/tvAppInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:lineSpacingExtra="5dp"
+            android:paddingBottom="16dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="عن المطور"
+            android:textColor="@color/gold"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvDevInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:lineSpacingExtra="5dp"
+            android:paddingBottom="16dp"/>
+
+        <Button android:id="@+id/btnCall" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="اتصال: 771674355" android:layout_marginTop="6dp" android:contentDescription="اتصال: 771674355"/>
+        <Button android:id="@+id/btnSms" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="رسالة SMS" android:layout_marginTop="6dp" android:contentDescription="رسالة SMS"/>
+        <Button android:id="@+id/btnWhatsapp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="واتساب" android:layout_marginTop="6dp" android:contentDescription="واتساب"/>
+        <Button android:id="@+id/btnEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="البريد الإلكتروني" android:layout_marginTop="6dp" android:contentDescription="البريد الإلكتروني"/>
+        <Button android:id="@+id/btnYoutube" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="يوتيوب" android:layout_marginTop="6dp" android:contentDescription="يوتيوب"/>
+        <Button android:id="@+id/btnFacebook" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="فيسبوك" android:layout_marginTop="6dp" android:contentDescription="فيسبوك"/>
+        <Button android:id="@+id/btnTiktok" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تيك توك" android:layout_marginTop="6dp" android:contentDescription="تيك توك"/>
+        <Button android:id="@+id/btnInstagram" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="إنستغرام" android:layout_marginTop="6dp" android:contentDescription="إنستغرام"/>
+
+        <Button android:id="@+id/btnSaveApk" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="نسخ التطبيق APK إلى وحدة التخزين" android:layout_marginTop="12dp" android:contentDescription="نسخ التطبيق APK إلى وحدة التخزين"/>
+        <Button android:id="@+id/btnInstallCurrentApk" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تثبيت النسخة الحالية" android:layout_marginTop="6dp" android:contentDescription="تثبيت النسخة الحالية"/>
+        <Button android:id="@+id/btnShareApk" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="مشاركة التطبيق APK" android:layout_marginTop="6dp" android:contentDescription="مشاركة التطبيق APK"/>
+        <Button android:id="@+id/btnCheckUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="التحقق من تحديث التطبيق" android:layout_marginTop="10dp" android:contentDescription="التحقق من تحديث التطبيق"/>
+        <Button android:id="@+id/btnSetUpdateUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="ضبط رابط التحديث (للمطور)" android:layout_marginTop="6dp" android:contentDescription="ضبط رابط التحديث"/>
+        <Button android:id="@+id/btnRollback" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="الرجوع لإصدار سابق محفوظ" android:layout_marginTop="6dp" android:contentDescription="الرجوع لإصدار سابق محفوظ"/>
+
+        <TextView
+            android:id="@+id/tvApkStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="لم يتم نسخ التطبيق بعد."
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:lineSpacingExtra="3dp"
+            android:paddingTop="8dp"/>
+
+    </LinearLayout>
+</ScrollView>
