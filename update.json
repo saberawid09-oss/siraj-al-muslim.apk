@@ -1,7 +1,7 @@
 {
-  "versionCode": 47,
-  "versionName": "1.47",
+  "versionCode": 48,
+  "versionName": "1.48",
   "date": "2026-12-21",
   "apkUrl": "https://github.com/saberawid09-oss/siraj-al-muslim.apk/releases/latest/download/siraj-al-muslim-debug.apk",
-  "notes": "إصلاح مشكلة لم أجد الملف نهائياً: زر حفظ APK يفتح نافذة النظام لاختيار المكان (بدون طلب إذن ملفات). تنزيل التحديث زر مباشر. الضبط أولاً."
+  "notes": "حفظ APK مباشرة إلى Download بدون طلب إذن ملفات. الضبط أولاً. تنزيل تحديث مباشر."
 }
