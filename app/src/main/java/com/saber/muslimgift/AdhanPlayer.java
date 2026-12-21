@@ -195,7 +195,14 @@ public class AdhanPlayer {
                     .setUsage(AudioAttributes.USAGE_MEDIA)
                     .build());
         } else {
-            mp.setAudioStreamType(AudioManager.STREAM_MUSIC);
+            if (Build.VERSION.SDK_INT >= 21) {
+                mp.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .build());
+            } else {
+                mp.setAudioStreamType(AudioManager.STREAM_MUSIC);
+            }
         }
     }
 

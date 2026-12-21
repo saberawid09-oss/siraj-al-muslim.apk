@@ -28,18 +28,17 @@ public final class PrayerTimesRepository {
         city = normalizeCity(city.trim());
         boolean yemen = isYemenCity(city) || isYemenCountry(prefs);
         if (yemen && !prefs.getBoolean("override_calc_method", false)) {
-            method = PrayerCalc.METHOD_MWL; // matches Yemen/Lahj (e.g. Fajr 05:01, Isha 18:50)
+            method = PrayerCalc.METHOD_MWL;
         }
 
         PrayerCalc.Times calc = PrayerCalc.calculate(cal, lat, lon, tz, method, asrMethod);
-        // Coordinate-based calculation is used for exact user location accuracy.
-        // Bundled calendar is only a fallback when calculation inputs are missing.
+        // Bundled calendar fallback only when coordinates are missing.
         if (lat == 0.0 && lon == 0.0) {
             try {
                 JSONObject root = load(ctx);
                 JSONObject cityObj = root.optJSONObject(city);
                 if (cityObj == null) {
-                    int idx = prefs.getInt("city_index", 0);
+                    int idx = prefs.getInt("city_index", -1);
                     if (idx >= 0 && idx < CityIndex.NAMES.length) cityObj = root.optJSONObject(CityIndex.NAMES[idx]);
                 }
                 if (cityObj != null) {

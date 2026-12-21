@@ -85,17 +85,23 @@ public class CongratsActivity extends Activity {
     }
 
     private void showMessageOptions(String message) {
-        String[] opts = {"نسخ", "مشاركة", "إغلاق"};
-        new AlertDialog.Builder(this).setTitle("الرسالة").setMessage(message).setItems(opts, (d, which) -> {
-            if (which == 0) {
-                copy(message);
-            } else if (which == 1) {
-                Intent i = new Intent(Intent.ACTION_SEND);
-                i.setType("text/plain");
-                i.putExtra(Intent.EXTRA_TEXT, message);
-                startActivity(Intent.createChooser(i, "مشاركة التهنئة"));
-            }
-        }).show();
+        TextView body = new TextView(this);
+        body.setText(message);
+        body.setTextSize(16f);
+        body.setPadding(24,16,24,16);
+        body.setTextIsSelectable(true);
+        new AlertDialog.Builder(this)
+                .setTitle("الرسالة")
+                .setView(body)
+                .setPositiveButton("نسخ", (d,w) -> copy(message))
+                .setNeutralButton("مشاركة", (d,w) -> {
+                    Intent i = new Intent(Intent.ACTION_SEND);
+                    i.setType("text/plain");
+                    i.putExtra(Intent.EXTRA_TEXT, message);
+                    startActivity(Intent.createChooser(i, "مشاركة التهنئة"));
+                })
+                .setNegativeButton("إغلاق", null)
+                .show();
     }
 
     private void copy(String message) {

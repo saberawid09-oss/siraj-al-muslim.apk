@@ -32,11 +32,13 @@ public class MiniStatusUtil {
             int method = prefs.getInt("calc_method", PrayerCalc.METHOD_UMM_AL_QURA);
             PrayerCalc.Times times = PrayerTimesRepository.getTimes(context, now);
             String[] names = {"الفجر", "الظهر", "العصر", "المغرب", "العشاء"};
+            String[] keys = PrayerUtil.prayerKeys();
             double[] values = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
             Calendar at = null;
             String name = "";
             for (int i = 0; i < names.length; i++) {
-                Calendar candidate = PrayerCalc.timeToCalendar(now, values[i]);
+                double v = values[i] + PrayerUtil.offsetFor(context, keys[i]) / 60.0;
+                Calendar candidate = PrayerCalc.timeToCalendar(now, v);
                 if (now.getTimeInMillis() < candidate.getTimeInMillis()) {
                     at = candidate;
                     name = names[i];
@@ -47,7 +49,8 @@ public class MiniStatusUtil {
                 Calendar tomorrow = (Calendar) now.clone();
                 tomorrow.add(Calendar.DAY_OF_MONTH, 1);
                 PrayerCalc.Times nextDay = PrayerTimesRepository.getTimes(context, tomorrow);
-                at = PrayerCalc.timeToCalendar(tomorrow, nextDay.fajr);
+                double v = nextDay.fajr + PrayerUtil.offsetFor(context, keys[0]) / 60.0;
+                at = PrayerCalc.timeToCalendar(tomorrow, v);
                 name = "الفجر (غداً)";
             }
             long remaining = Math.max(0, at.getTimeInMillis() - now.getTimeInMillis()) / 1000;

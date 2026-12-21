@@ -32,19 +32,11 @@ public class AboutActivity extends Activity {
                 + "• مواقيت صلاة دقيقة مع اختيار طريقة الحساب والمنطقة الزمنية.\n"
                 + "• أذان لكل صلاة مع إمكانية صوت مختلف لكل صلاة وتنبيه قبل الأذان.\n"
                 + "• مكتبة أصوات موحدة: أذانات، تكبيرات، قرآن، رمضان، أذكار؛ تنزيل/تشغيل/حذف/تعيين.\n"
-                + "• تحديد الموقع عبر الإنترنت تلقائياً عند السفر، مع بقاء الخيار اليدوي وGPS.\n"
+                + "• تحديد الموقع تلقائياً أو يدوياً أو GPS.\n"
                 + "• اتجاه القبلة، الأذكار، السبحة، الرقية، والمزيد.\n"
-                + "• مصحف مكتوب ومسموع بالروايات وأئمة التلاوة، مع حفظ الموضع وتنزيل الآيات.\n"
-                + "• واجهة مصغّرة للشاشة الرئيسية والإشعارات وشاشة القفل تعرض التاريخين والوقت والمتبقي على الصلاة والمواسم والموقع.\n\n"
-                + "دليل الاستعمال السريع:\n"
-                + "1) من الإعدادات: اختر الموقع (يدوي/إنترنت/GPS)، وتُحفظ التغييرات تلقائياً.\n"
-                + "2) من مكتبة الأصوات: ابحث عن المؤذن، اضغط الاسم ثم اختر تشغيل/تنزيل/تعيين.\n"
-                + "3) لتخصيص صوت صلاة معينة: الإعدادات > إعداد كل صلاة على حدة.\n"
-                + "4) للتذكير قبل الأذان: فعّل \"تنبيه قبل الأذان\" وحدد الدقائق.\n"
-                + "5) إذا لم يعمل الصوت في الخلفية: فعّل استثناء تحسين البطارية من الإعدادات.\n"
-                + "6) زر الإيقاف في شاشة مواقيت الصلاة يوقف الأذان الحالي.\n\n"
-                + "الأصوات المتاحة محلياً تعمل بدون إنترنت، ويمكن تنزيل الأصوات الأخرى عند الحاجة."
-                + "المصحف والكتب المضافة تُفتح عبر الإنترنت عند استخدامها."
+                + "• مصحف مكتوب ومسموع بالروايات وأئمة التلاوة.\n"
+                + "• تحديث تلقائي داخل التطبيق مع عرض رقم الإصدار والتاريخ وما الجديد.\n\n"
+                + "يدعم أندرويد 4.0 فما فوق."
         );
         TextView tv = findViewById(R.id.tvDevInfo);
         String info = "الاسم الكامل: صابر عوض حسين أحمد الزبيري\n"
@@ -71,18 +63,11 @@ public class AboutActivity extends Activity {
         bindUrl(R.id.btnFacebook, "https://www.facebook.com/profile.php?id=100012236148047");
         bindUrl(R.id.btnTiktok, "https://www.tiktok.com/@saberal_zubiry1994");
         bindUrl(R.id.btnInstagram, "https://www.instagram.com/saberawid099999563695120");
-        Button saveApk = findViewById(R.id.btnSaveApk);
-        if (saveApk != null) saveApk.setOnClickListener(v -> ensureStorageAccess(false, false));
-        Button installApk = findViewById(R.id.btnInstallCurrentApk);
-        if (installApk != null) installApk.setOnClickListener(v -> ensureStorageAccess(false, true));
-        Button shareApk = findViewById(R.id.btnShareApk);
-        if (shareApk != null) shareApk.setOnClickListener(v -> ensureStorageAccess(true));
+
         Button checkUpdate = findViewById(R.id.btnCheckUpdate);
         if (checkUpdate != null) checkUpdate.setOnClickListener(v -> UpdateManager.checkAsync(this, true, true));
-        Button setUpdateUrl = findViewById(R.id.btnSetUpdateUrl);
-        if (setUpdateUrl != null) setUpdateUrl.setOnClickListener(v -> showSetUpdateUrlDialog());
-        Button rollback = findViewById(R.id.btnRollback);
-        if (rollback != null) rollback.setOnClickListener(v -> showRollbackDialog());
+        Button terms = findViewById(R.id.btnTerms);
+        if (terms != null) terms.setOnClickListener(v -> showTermsDialog());
 
         String action = getIntent().getStringExtra("apk_action");
         if ("copy".equals(action) || "share".equals(action)) {
@@ -99,8 +84,10 @@ public class AboutActivity extends Activity {
         int code = prefs.getInt(UpdateManager.PREF_LATEST_VERSION_CODE, UpdateManager.currentVersionCode(this));
         String notes = prefs.getString(UpdateManager.PREF_LATEST_NOTES, "");
         String apkUrl = prefs.getString(UpdateManager.PREF_LATEST_APK_URL, "");
+        String date = prefs.getString(UpdateManager.PREF_LATEST_DATE, "");
         String msg = "الإصدار الحالي: " + UpdateManager.currentVersionName(this) + " (" + UpdateManager.currentVersionCode(this) + ")"
                 + "\nآخر إصدار معروف: " + name + " (" + code + ")"
+                + ((date == null || date.trim().isEmpty()) ? "" : "\nتاريخ التحديث: " + date)
                 + (notes == null || notes.trim().isEmpty() ? "" : "\n\nما الجديد:\n" + notes)
                 + (apkUrl == null || apkUrl.trim().isEmpty() ? "\n\nلم يتم ضبط رابط APK للتحديث بعد." : "\n\nرابط التحديث جاهز.");
         android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(this)
@@ -115,6 +102,11 @@ public class AboutActivity extends Activity {
             b.setNeutralButton("تثبيت النسخة الحالية", (d, w) -> ensureStorageAccess(false, true));
         }
         b.show();
+    }
+
+    private void showTermsDialog() {
+        String msg = "شروط الخدمة:\n- تطبيق سراج المسلم مجاني للاستخدام الشخصي.\n- يُقدّم كما هو دون ضمانات، مع الحرص على صحة المحتوى.\n- يُمنع إساءة استخدام التطبيق أو إعادة نشره بشكل مضلل.\n\nسياسة الخصوصية:\n- لا يطلب التطبيق إنشاء حساب ولا يجمع بيانات شخصية على خوادمنا.\n- تُحفظ الإعدادات محلياً على جهازك فقط.\n- تحديد الموقع (GPS/الإنترنت) يُستخدم لحساب مواقيت الصلاة والقبلة فقط عند تفعيله.\n- تنزيل الأصوات/المحتوى يتم عبر الإنترنت عند طلبك.\n- يمكنك حذف بيانات التطبيق من إعدادات النظام في أي وقت.\n\nالمطور: صابر عوض حسين أحمد الزبيري (المبرمج الكفيف).";
+        new android.app.AlertDialog.Builder(this).setTitle("شروط الخدمة وسياسة الخصوصية").setMessage(msg).setPositiveButton("موافق", null).show();
     }
 
     private void showRollbackDialog() {

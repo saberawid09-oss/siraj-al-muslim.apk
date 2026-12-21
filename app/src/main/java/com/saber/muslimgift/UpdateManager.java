@@ -37,6 +37,7 @@ public final class UpdateManager {
     public static final String PREF_LATEST_VERSION_NAME = "latest_update_version_name";
     public static final String PREF_LATEST_VERSION_CODE = "latest_update_version_code";
     public static final String PREF_LATEST_APK_URL = "latest_update_apk_url";
+    public static final String PREF_LATEST_DATE = "latest_update_date";
     public static final String PREF_PENDING_DOWNLOAD_ID = "pending_update_download_id";
     public static final String PREF_PENDING_APK_NAME = "pending_update_apk_name";
     private static final String APK_MIME = "application/vnd.android.package-archive";
@@ -61,11 +62,13 @@ public final class UpdateManager {
                 String latestName = o.optString("versionName", "");
                 String notes = o.optString("notes", o.optString("whatsNew", ""));
                 String apkUrl = o.optString("apkUrl", o.optString("url", ""));
+                String date = o.optString("date", o.optString("releaseDate", ""));
                 if (latestCode <= 0 || apkUrl.trim().isEmpty()) throw new Exception("bad json");
                 prefs.putInt(PREF_LATEST_VERSION_CODE, latestCode);
                 prefs.putString(PREF_LATEST_VERSION_NAME, latestName);
                 prefs.putString(PREF_LATEST_NOTES, notes);
                 prefs.putString(PREF_LATEST_APK_URL, apkUrl);
+                prefs.putString(PREF_LATEST_DATE, date);
                 int current = currentVersionCode(app);
                 if (latestCode > current) {
                     post(() -> showUpdateAvailable(app, latestName, latestCode, notes));
@@ -90,10 +93,11 @@ public final class UpdateManager {
             int old = seen;
             prefs.putInt(PREF_LAST_SEEN_VERSION, current);
             String notes = prefs.getString(PREF_LATEST_NOTES, "");
+            String date = prefs.getString(PREF_LATEST_DATE, "");
             String msg = "تم تحديث سراج المسلم إلى الإصدار " + currentVersionName(context) + " (" + current + ")."
                     + (old > 0 ? "\nالإصدار السابق: " + old : "")
-                    + (notes == null || notes.trim().isEmpty() ? "" : "\n\nمميزات/تغييرات هذا الإصدار:\n" + notes)
-                    + "\n\nيمكنك فتح ملفات التحديث من شاشة التحديثات دون حذف التطبيق.";
+                    + ((date == null || date.trim().isEmpty()) ? "" : "\nتاريخ التحديث: " + date)
+                    + (notes == null || notes.trim().isEmpty() ? "" : "\n\nما الجديد في هذا الإصدار:\n" + notes);
             new AlertDialog.Builder(context)
                     .setTitle("تم التحديث")
                     .setMessage(msg)

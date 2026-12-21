@@ -127,9 +127,6 @@
             android:columnCount="2" android:useDefaultMargins="true" android:layout_marginTop="8dp"
             android:visibility="gone">
             <Button android:id="@+id/btnSettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="الإعدادات" android:textAllCaps="false" android:backgroundTint="@color/green_700" android:textColor="@color/white" android:contentDescription="الإعدادات"/>
-            <Button android:id="@+id/btnAbout" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="حول التطبيق ودليل الاستخدام" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="حول التطبيق ودليل الاستخدام"/>
-            <Button android:id="@+id/btnCopyApk" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="نسخ التطبيق APK" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="نسخ ملف التطبيق APK"/>
-            <Button android:id="@+id/btnShareApk" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:minHeight="64dp" android:text="مشاركة التطبيق APK" android:textAllCaps="false" android:backgroundTint="@color/gold" android:textColor="@color/green_900" android:contentDescription="مشاركة ملف التطبيق APK"/>
         </GridLayout>
 
     </LinearLayout>

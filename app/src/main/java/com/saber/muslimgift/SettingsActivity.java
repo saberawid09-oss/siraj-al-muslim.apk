@@ -209,6 +209,18 @@ public class SettingsActivity extends Activity {
         if (btnQuranSettings != null) btnQuranSettings.setOnClickListener(v -> startActivity(new Intent(this, QuranSettingsActivity.class)));
         View btnBackup = findViewById(R.id.btnBackup);
         if (btnBackup != null) btnBackup.setOnClickListener(v -> startActivity(new Intent(this, BackupActivity.class)));
+        View btnAboutApp = findViewById(R.id.btnAboutApp);
+        if (btnAboutApp != null) btnAboutApp.setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class)));
+        View btnCopyApk = findViewById(R.id.btnCopyApk);
+        if (btnCopyApk != null) btnCopyApk.setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class).putExtra("apk_action", "copy")));
+        View btnShareApk = findViewById(R.id.btnShareApk);
+        if (btnShareApk != null) btnShareApk.setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class).putExtra("apk_action", "share")));
+        View btnCheckUpdate = findViewById(R.id.btnCheckUpdate);
+        if (btnCheckUpdate != null) btnCheckUpdate.setOnClickListener(v -> UpdateManager.checkAsync(this, true, true));
+        View btnUpdateSettings = findViewById(R.id.btnUpdateSettings);
+        if (btnUpdateSettings != null) btnUpdateSettings.setOnClickListener(v -> showUpdateSettingsDialog());
+        View btnTerms = findViewById(R.id.btnTerms);
+        if (btnTerms != null) btnTerms.setOnClickListener(v -> showTermsDialog());
 
         findViewById(R.id.btnPickMuezzinSound).setOnClickListener(v -> openMuezzinPicker());
         findViewById(R.id.btnPickPreAlertSound).setOnClickListener(v -> openPreAlertPicker());
@@ -429,6 +441,33 @@ public class SettingsActivity extends Activity {
             }
             @Override public void afterTextChanged(android.text.Editable s) {}
         });
+    }
+
+    private void showUpdateSettingsDialog() {
+        Prefs p = new Prefs(this);
+        final android.widget.EditText et = new android.widget.EditText(this);
+        String cur = p.getString(UpdateManager.PREF_UPDATE_URL, UpdateManager.DEFAULT_UPDATE_URL);
+        if (cur == null || cur.trim().isEmpty()) cur = UpdateManager.DEFAULT_UPDATE_URL;
+        et.setText(cur);
+        et.setHint(UpdateManager.DEFAULT_UPDATE_URL);
+        new AlertDialog.Builder(this)
+                .setTitle("إعدادات تحديث التطبيق")
+                .setMessage("رابط التحديث (update.json). اتركه كما هو للتحديث التلقائي الرسمي.")
+                .setView(et)
+                .setPositiveButton("حفظ", (d,w) -> {
+                    String v = et.getText().toString().trim();
+                    if (v.isEmpty()) v = UpdateManager.DEFAULT_UPDATE_URL;
+                    p.putString(UpdateManager.PREF_UPDATE_URL, v);
+                    Toast.makeText(this, "تم الحفظ", Toast.LENGTH_SHORT).show();
+                })
+                .setNeutralButton("استعادة الافتراضي", (d,w) -> { p.putString(UpdateManager.PREF_UPDATE_URL, UpdateManager.DEFAULT_UPDATE_URL); Toast.makeText(this,"تم",Toast.LENGTH_SHORT).show(); })
+                .setNegativeButton("إلغاء", null)
+                .show();
+    }
+
+    private void showTermsDialog() {
+        String msg = "شروط الخدمة:\n- تطبيق سراج المسلم مجاني للاستخدام الشخصي.\n- يُقدّم كما هو دون ضمانات، مع الحرص على صحة المحتوى.\n- يُمنع إساءة استخدام التطبيق أو إعادة نشره بشكل مضلل.\n\nسياسة الخصوصية:\n- لا يطلب التطبيق إنشاء حساب ولا يجمع بيانات شخصية على خوادمنا.\n- تُحفظ الإعدادات محلياً على جهازك فقط.\n- تحديد الموقع (GPS/الإنترنت) يُستخدم لحساب مواقيت الصلاة والقبلة فقط عند تفعيله.\n- تنزيل الأصوات/المحتوى يتم عبر الإنترنت عند طلبك.\n- يمكنك حذف بيانات التطبيق من إعدادات النظام في أي وقت.\n\nالمطور: صابر عوض حسين أحمد الزبيري (المبرمج الكفيف).";
+        new AlertDialog.Builder(this).setTitle("شروط الخدمة وسياسة الخصوصية").setMessage(msg).setPositiveButton("موافق", null).show();
     }
 
     private void updateHijriPreview() {

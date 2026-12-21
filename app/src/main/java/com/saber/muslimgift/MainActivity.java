@@ -108,9 +108,8 @@ public class MainActivity extends Activity {
         bind(R.id.btnMuezzins, MuezzinActivity.class);
         bind(R.id.btnSoundLibrary, SoundLibraryActivity.class);
         bind(R.id.btnSettings, SettingsActivity.class);
-        bind(R.id.btnAbout, AboutActivity.class);
-        findViewById(R.id.btnCopyApk).setOnClickListener(v -> openApkAction(false));
-        findViewById(R.id.btnShareApk).setOnClickListener(v -> openApkAction(true));
+
+        // copy/share moved to settings
         findViewById(R.id.btnOverlay).setOnClickListener(v -> toggleOverlay());
 
         applyRamadanAutoSettings();
@@ -221,18 +220,22 @@ public class MainActivity extends Activity {
 
     private NextPrayer findNextPrayer(Calendar now, PrayerCalc.Times t) {
         String[] names = {"الفجر", "الظهر", "العصر", "المغرب", "العشاء"};
+        String[] keys = PrayerUtil.prayerKeys();
         double[] vals = {t.fajr, t.dhuhr, t.asr, t.maghrib, t.isha};
         for (int i = 0; i < names.length; i++) {
-            Calendar c = PrayerCalc.timeToCalendar(now, vals[i]);
+            int offset = PrayerUtil.offsetFor(this, keys[i]);
+            double value = vals[i] + offset / 60.0;
+            Calendar c = PrayerCalc.timeToCalendar(now, value);
             if (now.getTimeInMillis() < c.getTimeInMillis()) {
-                return new NextPrayer(names[i], c, vals[i]);
+                return new NextPrayer(names[i], c, value);
             }
         }
         Calendar tomorrow = (Calendar) now.clone();
         tomorrow.add(Calendar.DAY_OF_MONTH, 1);
         PrayerCalc.Times tt = PrayerTimesRepository.getTimes(this, tomorrow);
-        Calendar c = PrayerCalc.timeToCalendar(tomorrow, tt.fajr);
-        return new NextPrayer("الفجر (غداً)", c, tt.fajr);
+        double value = tt.fajr + PrayerUtil.offsetFor(this, keys[0]) / 60.0;
+        Calendar c = PrayerCalc.timeToCalendar(tomorrow, value);
+        return new NextPrayer("الفجر (غداً)", c, value);
     }
 
     private static class NextPrayer {
@@ -526,12 +529,6 @@ public class MainActivity extends Activity {
         int hMonth = h[1];
         int lastApplied = prefs.getInt("ramadan_applied_year", -1);
         if (hMonth == 9 && lastApplied != hYear) {
-            prefs.putBoolean("ramadan_athan_enabled", true);
-            prefs.putBoolean("ramadan_suhoor_alert", true);
-            prefs.putBoolean("ramadan_iftar_alert", true);
-            prefs.putBoolean("ramadan_quran_wird", true);
-            prefs.putBoolean("ramadan_taraweeh", true);
-            prefs.putBoolean("ramadan_last_ten", true);
             prefs.putInt("ramadan_applied_year", hYear);
         }
     }

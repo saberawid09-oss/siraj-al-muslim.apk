@@ -150,11 +150,27 @@ public class AzkarActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle(DhikrData.GROUPS[group])
                 .setView(body)
-                .setPositiveButton("استماع mp3", (d, w) -> {
+                .setPositiveButton("استماع", (d, w) -> {
                     AdhanPlayer.play(getApplicationContext(), sound, DhikrData.GROUPS[group], "اضغط لإيقاف الصوت", "preview", null);
                 })
-                .setNeutralButton("إيقاف الصوت", (d, w) -> AdhanPlayer.stop())
-                .setNegativeButton("إغلاق", null)
+                .setNeutralButton("نسخ", (d, w) -> copyText(text))
+                .setNegativeButton("مشاركة", (d, w) -> shareText(text))
                 .show();
+    }
+
+    private void copyText(String text) {
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("dhikr", text));
+            Toast.makeText(this, "تم النسخ", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) { Toast.makeText(this, "تعذر النسخ", Toast.LENGTH_SHORT).show(); }
+    }
+    private void shareText(String text) {
+        try {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(android.content.Intent.EXTRA_TEXT, text);
+            startActivity(android.content.Intent.createChooser(i, "مشاركة"));
+        } catch (Exception e) { Toast.makeText(this, "تعذر المشاركة", Toast.LENGTH_SHORT).show(); }
     }
 }

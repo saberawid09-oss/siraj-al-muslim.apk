@@ -12,7 +12,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="حول التطبيق ودليل الاستخدام"
+            android:text="عن التطبيق والمطور"
             android:textColor="@color/gold"
             android:textSize="24sp"
             android:textStyle="bold"
@@ -56,18 +56,14 @@
         <Button android:id="@+id/btnTiktok" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تيك توك" android:layout_marginTop="6dp" android:contentDescription="تيك توك"/>
         <Button android:id="@+id/btnInstagram" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="إنستغرام" android:layout_marginTop="6dp" android:contentDescription="إنستغرام"/>
 
-        <Button android:id="@+id/btnSaveApk" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="نسخ التطبيق APK إلى وحدة التخزين" android:layout_marginTop="12dp" android:contentDescription="نسخ التطبيق APK إلى وحدة التخزين"/>
-        <Button android:id="@+id/btnInstallCurrentApk" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="تثبيت النسخة الحالية" android:layout_marginTop="6dp" android:contentDescription="تثبيت النسخة الحالية"/>
-        <Button android:id="@+id/btnShareApk" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="مشاركة التطبيق APK" android:layout_marginTop="6dp" android:contentDescription="مشاركة التطبيق APK"/>
         <Button android:id="@+id/btnCheckUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="التحقق من تحديث التطبيق" android:layout_marginTop="10dp" android:contentDescription="التحقق من تحديث التطبيق"/>
-        <Button android:id="@+id/btnSetUpdateUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="ضبط رابط التحديث (للمطور)" android:layout_marginTop="6dp" android:contentDescription="ضبط رابط التحديث"/>
-        <Button android:id="@+id/btnRollback" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="الرجوع لإصدار سابق محفوظ" android:layout_marginTop="6dp" android:contentDescription="الرجوع لإصدار سابق محفوظ"/>
+        <Button android:id="@+id/btnTerms" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="شروط الخدمة وسياسة الخصوصية" android:layout_marginTop="6dp" android:contentDescription="شروط الخدمة وسياسة الخصوصية"/>
 
         <TextView
             android:id="@+id/tvApkStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="لم يتم نسخ التطبيق بعد."
+            android:text=""
             android:textColor="@color/white"
             android:textSize="14sp"
             android:lineSpacingExtra="3dp"

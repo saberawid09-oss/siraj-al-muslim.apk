@@ -36,5 +36,26 @@ public class TasbihActivity extends Activity {
             tvPhrase.setText(phrases[phraseIndex]);
             count = 0; tvCount.setText("0");
         });
+        Button copy = findViewById(R.id.btnCopyCount);
+        if (copy != null) copy.setOnClickListener(v -> copyText(phrases[phraseIndex] + ": " + count));
+        Button share = findViewById(R.id.btnShareCount);
+        if (share != null) share.setOnClickListener(v -> shareText(phrases[phraseIndex] + ": " + count));
+    }
+
+    private void copyText(String text) {
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("tasbih", text));
+            android.widget.Toast.makeText(this, "تم النسخ", android.widget.Toast.LENGTH_SHORT).show();
+        } catch (Exception e) { android.widget.Toast.makeText(this, "تعذر النسخ", android.widget.Toast.LENGTH_SHORT).show(); }
+    }
+
+    private void shareText(String text) {
+        try {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(android.content.Intent.EXTRA_TEXT, text);
+            startActivity(android.content.Intent.createChooser(i, "مشاركة العدد"));
+        } catch (Exception e) { android.widget.Toast.makeText(this, "تعذر المشاركة", android.widget.Toast.LENGTH_SHORT).show(); }
     }
 }

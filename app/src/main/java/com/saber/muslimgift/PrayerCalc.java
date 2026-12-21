@@ -86,9 +86,9 @@ public class PrayerCalc {
     }
 
     public static String formatTime(double time) {
-        time = fixHour(time + 0.5 / 60.0);
-        int h = (int) Math.floor(time);
-        int m = (int) Math.floor((time - h) * 60);
+        double t = fixHour(time + 0.5 / 60.0);
+        int h = (int) Math.floor(t);
+        int m = (int) Math.floor((t - h) * 60);
         return String.format("%02d:%02d", h, m);
     }
 
@@ -98,10 +98,13 @@ public class PrayerCalc {
     }
 
     public static Calendar timeToCalendar(Calendar base, double time) {
-        time = fixHour(time);
-        int h = (int) Math.floor(time);
-        int m = (int) Math.floor((time - h) * 60);
+        double rounded = time + 0.5 / 60.0;
+        double t = fixHour(rounded);
+        int h = (int) Math.floor(t);
+        int m = (int) Math.floor((t - h) * 60);
         Calendar c = (Calendar) base.clone();
+        int dayShift = (int) Math.floor(rounded / 24.0);
+        if (dayShift != 0) c.add(Calendar.DAY_OF_MONTH, dayShift);
         c.set(Calendar.HOUR_OF_DAY, h);
         c.set(Calendar.MINUTE, m);
         c.set(Calendar.SECOND, 0);
