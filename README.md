@@ -6,7 +6,7 @@ https://github.com/saberawid09-oss/siraj-al-muslim.apk/releases/latest/download/
 رابط ملف التحديث داخل التطبيق (ثابت):
 https://raw.githubusercontent.com/saberawid09-oss/siraj-al-muslim.apk/main/update.json
 
-## إصدار 1.40
+## إصدار 1.41
 - إصلاح فرق دقيقة بين عرض الوقت والجدولة والعداد.
 - تحسين حساب المواقيت حسب إحداثيات الموقع.
 - إصلاح تشغيل الأصوات عبر سماعة الوسائط.
