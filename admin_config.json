@@ -7,7 +7,7 @@
   "updateTitle": "يتوفر تحديث جديد",
   "updateMessage": "يتوفر تحديث يرجى تنزيل التحديث للإستمرارية في إستعمال التطبيق",
   "changelog": "",
-  "announcementEnabled": false,
+  "announcementEnabled": true,
   "announcementId": "ann-1797950654733",
   "announcementTitle": "رسالة من المطور",
   "announcementBody": "اللهم فك الحصار عن اهلنا في تعز واهلك الحوثي",
