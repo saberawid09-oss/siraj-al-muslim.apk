@@ -1,0 +1,19 @@
+{
+  "latestVersionCode": 0,
+  "latestVersionName": "",
+  "minSupportedVersionCode": 0,
+  "forceUpdate": false,
+  "apkUrl": "https:\/\/github.com\/saberawid09-oss\/siraj-al-muslim.apk\/releases\/latest\/download\/siraj-al-muslim-debug.apk",
+  "updateTitle": "يتوفر تحديث جديد",
+  "updateMessage": "يتوفر تحديث يرجى تنزيل التحديث للإستمرارية في إستعمال التطبيق",
+  "changelog": "",
+  "announcementEnabled": true,
+  "announcementId": "",
+  "announcementTitle": "مساء الخير",
+  "announcementBody": "دعواتكم لاخوانكم في تعز",
+  "announcementTts": true,
+  "adEnabled": false,
+  "adText": "",
+  "adUrl": "",
+  "heartbeatUrl": ""
+}
