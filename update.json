@@ -1,7 +1,7 @@
 {
-  "versionCode": 48,
-  "versionName": "1.48",
-  "date": "2026-12-21",
+  "versionCode": 50,
+  "versionName": "1.50",
+  "date": "2026-12-23",
   "apkUrl": "https://github.com/saberawid09-oss/siraj-al-muslim.apk/releases/latest/download/siraj-al-muslim-debug.apk",
-  "notes": "حفظ APK مباشرة إلى Download بدون طلب إذن ملفات. الضبط أولاً. تنزيل تحديث مباشر."
+  "notes": "إكمال مديريات الدول وخصوصاً اليمن، تشغيل GPS وGPRS والإنترنت لتحديث الموقع الكامل تلقائياً، إصلاح القراء وإضافة الشيخ محمد محمود الطبلاوي بقراءاته، إصلاح الاستماع والتنزيل بالآية والصفحة."
 }
