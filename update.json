@@ -1,7 +1,7 @@
 {
-  "versionCode": 54,
-  "versionName": "1.54",
+  "versionCode": 55,
+  "versionName": "1.55",
   "url": "https://github.com/saberawid09-oss/siraj-al-muslim.apk/releases/latest/download/siraj-al-muslim-debug.apk",
-  "sha256": "47f5bc6e91defb88e89b12c69ee5cccd6a2f0ced09e10ea8df1c4aaca7415a6c",
+  "sha256": "c7156de393e7daf37aee180a1e5e3f7ca837a1c6e22cebd029eb8bab8a36b914",
   "notes": "إصلاح عرض اسم المديرية والمنطقة، وربط أسالني بمحرك ذكاء اصطناعي للبحث والتفاعل، وتصحيح التاريخ الهجري (15 رجب 1448 هـ)."
 }
