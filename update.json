@@ -1,9 +1,9 @@
 {
-  "versionCode": 61,
-  "versionName": "1.61",
+  "versionCode": 62,
+  "versionName": "1.62",
   "url": "https://github.com/saberawid09-oss/siraj-al-muslim.apk/releases/latest/download/siraj-al-muslim-debug.apk",
-  "sha256": "2b83fed0fc405ee8165b098488fc762adaca1f5306f1a64d4e3c8cf06a389b2d",
-  "notes": "إلغاء إشعار تغيير الموقع وجعل التحديث صامتاً بنفس الخصائص والوتيرة، إصلاح خطأ تحليل الحزمة عند تنزيل التحديث من داخل التطبيق، وإصلاح نسخ ومشاركة التطبيق APK من داخل التطبيق مع دعم الحفظ عبر منتقي الملفات.",
+  "sha256": "ca0c6cc4f6ea6dadd0aaf3ddcd696d0ee16d0f662c368795bb9cfa5d932d4b7b",
+  "notes": "إصلاح عودة استبدال اسم الحي بإحداثيات أحرف وأرقام (Plus Code/إحداثيات) في اسم الموقع، مع تنظيف القيم المخزنة سابقاً والحفاظ على الأسماء العربية الحقيقية للحي والمديرية.",
   "date": "2026-12-24",
   "apkUrl": "https://github.com/saberawid09-oss/siraj-al-muslim.apk/releases/latest/download/siraj-al-muslim-debug.apk"
 }
