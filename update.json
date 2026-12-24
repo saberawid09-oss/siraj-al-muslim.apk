@@ -1,7 +1,7 @@
 {
-  "versionCode": 53,
-  "versionName": "1.53",
-  "date": "2026-12-24",
-  "apkUrl": "https://github.com/saberawid09-oss/siraj-al-muslim.apk/releases/latest/download/siraj-al-muslim-debug.apk",
-  "notes": "إصلاح تحديد الموقع التلقائي من أول تشغيل باسم الدولة - المحافظة - المديرية - المنطقة دون أي افتراض، زر تحديد الموقع يدوياً بقوائم متدرجة تبدأ باختيار دولتك، إصلاح رسالة انقطاع الإنترنت ومنع النجاح الوهمي، تنظيف اسم القريطي، شريط تقدم ومنع تكرار التنزيلات، صوت TTS ذكوري بمفتاح في الإعدادات العامة يأتي موقوفاً، إصلاح الضغط المطول على الآية والصفحة، وتصحيح التاريخ الهجري وفق أم القرى (14 رجب 1448 هـ)."
+  "versionCode": 54,
+  "versionName": "1.54",
+  "url": "https://github.com/saberawid09-oss/siraj-al-muslim.apk/releases/latest/download/siraj-al-muslim-debug.apk",
+  "sha256": "47f5bc6e91defb88e89b12c69ee5cccd6a2f0ced09e10ea8df1c4aaca7415a6c",
+  "notes": "إصلاح عرض اسم المديرية والمنطقة، وربط أسالني بمحرك ذكاء اصطناعي للبحث والتفاعل، وتصحيح التاريخ الهجري (15 رجب 1448 هـ)."
 }
